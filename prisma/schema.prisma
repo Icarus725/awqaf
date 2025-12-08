@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../dev.db"
+}
+
+model User {
+  id           String         @id @default(uuid())
+  name         String
+  username     String         @unique
+  email        String         @unique
+  password     String
+  role         String         // Enum: MEMBER, TEAM_LEADER, MANAGER, SUPER_ADMIN
+  department   String?        // Enum: SHARII_WRITING, ...
+  
+  assignedTasks Task[]        @relation("AssignedTasks")
+  createdTasks  Task[]        @relation("CreatedTasks")
+  comments      Comment[]
+  notifications Notification[]
+  leaves        Leave[]
+  
+  dailyTarget   Int           @default(5)
+  
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Leave {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String   // CASUAL, ANNUAL
+  startDate DateTime
+  endDate   DateTime
+  reason    String?
+  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Task {
+  id          String      @id @default(uuid())
+  title       String
+  description String?
+  status      String      @default("PENDING") // Enum: PENDING, IN_PROGRESS, REVIEW, EDITS_REQUESTED, COMPLETED, LEAD_REVIEW, MANAGER_REVIEW, APPROVED_PRODUCT
+  department  String
+  dueDate     DateTime
+  startTime   DateTime?   // Track when task started
+  endTime     DateTime?   // Track when task finished
+  duration    Int?        // Duration in minutes
+  submissionLink String?  // Link to the completed work
+  
+  assigneeId  String?
+  assignee    User?        @relation("AssignedTasks", fields: [assigneeId], references: [id], onDelete: SetNull)
+  
+  createdById String?
+  createdBy   User?        @relation("CreatedTasks", fields: [createdById], references: [id], onDelete: SetNull)
+  
+  comments    Comment[]
+  
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  message   String
+  isRead    Boolean  @default(false)
+  taskId    String?
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+}
