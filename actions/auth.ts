@@ -36,11 +36,11 @@ export async function signIn(prevState: any, formData: FormData) {
         }
 
         await login({
-            id: user.id,
+            userId: user.id,
             email: user.email,
             name: user.name,
-            role: user.role,
-            department: user.department
+            role: user.role as any,
+            department: user.department || undefined
         })
 
     } catch (error) {
@@ -48,7 +48,6 @@ export async function signIn(prevState: any, formData: FormData) {
         return { error: 'Something went wrong' }
     }
 
-    // redirect('/dashboard') // Removed to avoid try/catch issues on client
     return { success: true }
 }
 

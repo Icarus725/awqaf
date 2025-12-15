@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awqaf System - Comprehensive System Report</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        header .container {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-top: 50px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: var(--text-dark);
+            margin-top: 30px;
+            font-weight: 700;
+            border-left: 4px solid var(--secondary);
+            padding-left: 10px;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: var(--text-light);
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta {
+            color: #94a3b8;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .phase {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+            border-left: 3px solid var(--border);
+        }
+
+        .phase.completed {
+            border-left-color: var(--accent);
+        }
+
+        .phase-number {
+            position: absolute;
+            left: -44px;
+            top: 0;
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            border: 4px solid var(--bg-light);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tag-tech {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .tag-feat {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .tag-role {
+            background: #f3e8ff;
+            color: #7e22ce;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            font-size: 0.95em;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #d63384;
+            font-size: 0.9em;
+        }
+
+        .alert {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .toc {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .feature-icon {
+            color: var(--secondary);
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        @media print {
+            @page {
+                margin: 20mm;
+                /* Standard document margin */
+                size: A4;
+            }
+
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white;
+                font-size: 11pt;
+            }
+
+            .container {
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            header {
+                /* Document header style */
+                background: white !important;
+                color: black !important;
+                padding: 0 0 20px 0 !important;
+                margin-bottom: 30px !important;
+                border-bottom: 2px solid var(--primary) !important;
+                text-align: center;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header h1 {
+                color: var(--primary) !important;
+                font-size: 24pt;
+                margin-bottom: 10px;
+            }
+
+            header .container {
+                padding: 0 !important;
+            }
+
+            /* Remove Card Box Look */
+            .card,
+            .toc {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin-bottom: 20px !important;
+                width: 100% !important;
+                break-inside: auto !important;
+                /* Allow breaking */
+            }
+
+            /* Section Titles */
+            h2 {
+                color: var(--primary) !important;
+                border-bottom: 1px solid #ccc;
+                padding-bottom: 5px;
+                margin-top: 30px;
+                page-break-after: avoid;
+            }
+
+            /* Timeline fixes */
+            .phase {
+                margin-left: 10px !important;
+                padding-left: 20px !important;
+                border-left: 2px solid #ccc !important;
+                break-inside: avoid;
+            }
+
+            .phase-number {
+                left: -33px !important;
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+                background-color: var(--accent) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                border: 1px solid white !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            footer {
+                display: none;
+            }
+        }
+
+        /* Don't break before the first section */
+        #overview h2 {
+            page-break-before: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+
+        footer {
+            display: none;
+        }
+        }
+
+        footer {
+            display: none;
+        }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Awqaf System Report</h1>
+            <div class="meta">
+                <strong>Project:</strong> Ministry of Awqaf AI Content Production Tracker<br>
+                <strong>Version:</strong> 1.0 (Production Ready)<br>
+                <strong>Date:</strong> December 15, 2025
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#overview">1. Executive Overview</a></li>
+                <li><a href="#architecture">2. Technical Architecture</a></li>
+                <li><a href="#history">3. Development Phases (1-12)</a></li>
+                <li><a href="#timetracking">4. Precision Time Tracking Logic</a></li>
+                <li><a href="#features">5. Detailed Feature Manual</a></li>
+                <li><a href="#roles">6. User Roles Matrix</a></li>
+                <li><a href="#data">7. Data Dictionary</a></li>
+                <li><a href="#installation">8. Installation Guide</a></li>
+            </ul>
+        </div>
+
+        <section id="overview" class="card">
+            <h2>1. Executive Overview</h2>
+            <p>Awqaf AI System is a bespoke, high-performance web application designed to digitize and streamline the
+                workflow of
+                the <strong>AI Content Production Team</strong> at the Egyptian Ministry of Awqaf. Unlike static
+                spreadsheets or generic tools, Icarus is built to map exactly to the hierarchical and creative processes
+                of the organization.</p>
+            <p>The system solves three critical problems:</p>
+            <ol>
+                <li><strong>Accountability:</strong> Tracks exactly when a task starts, ends, and its duration,
+                    providing undeniable performance metrics.</li>
+                <li><strong>Workflow Control:</strong> Enforces a strict "Pending → Review → Approval" pipeline,
+                    ensuring no content is published without manager oversight.</li>
+                <li><strong>Team Morale:</strong> Gamifies productivity with visual targets, momentum tracking, and
+                    celebration events.</li>
+            </ol>
+        </section>
+
+        <section id="architecture" class="card">
+            <h2>2. Technical Architecture</h2>
+            <p>The system is built on a modern, type-safe stack designed for reliability and speed.</p>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>Why it was chosen</th>
+                </tr>
+                <tr>
+                    <td><strong>Framework</strong></td>
+                    <td>Next.js 14 (App Router)</td>
+                    <td>Provides server-side rendering for speed and "Server Actions" for secure backend logic without
+                        separate API endpoints.</td>
+                </tr>
+                <tr>
+                    <td><strong>Database</strong></td>
+                    <td>SQLite</td>
+                    <td>Embedded, zero-latency database ideal for internal deployments. Requires no external server
+                        maintenance.</td>
+                </tr>
+                <tr>
+                    <td><strong>ORM</strong></td>
+                    <td>Prisma</td>
+                    <td>Ensures type safety. Specifically, it manages the relations between <code>User</code>,
+                        <code>Task</code>, and <code>Department</code> efficiently.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Styling</strong></td>
+                    <td>Tailwind CSS</td>
+                    <td>Allows for rapid UI development with a consistent design system (Colors, Spacing, Typography).
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Internal Events</strong></td>
+                    <td>Audit Logging</td>
+                    <td>Every critical action (Create, Update, Delete) is recorded in a separate <code>AuditLog</code>
+                        table for accountability.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="history">
+            <h2>3. Development History & Phases</h2>
+            <p>The project was executed in 12 distinct sprints (Phases), evolving from a basic prototype to a fully
+                localized, production-grade system.</p>
+
+            <div class="phase completed">
+                <div class="phase-number">1</div>
+                <h3>Initialization & Architecture</h3>
+                <p>Setup of the Next.js environment. Configuration of Tailwind layout and the initial `dev.db` SQLite
+                    database.</p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">2</div>
+                <h3>Authentication & Security</h3>
+                <p>Implementation of the custom Auth library.
+                    <br><strong>Key Features:</strong> bcrypt password hashing, JWT session management via HttpOnly
+                    cookies (prevents XSS attacks), Login UI.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">3</div>
+                <h3>Core Dashboard Layout</h3>
+                <p>Design of the "Premium" layout with Sidebar and Header. Created the responsive structure that adapts
+                    to different screen sizes.</p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">4</div>
+                <h3>Task Management Logic</h3>
+                <p>Built the heart of the system.
+                    <br><strong>Logic:</strong> CRUD (Create, Read, Update, Delete) operations for Tasks.
+                    <br><strong>Flow:</strong> Created the state machine: <code>PENDING</code> →
+                    <code>IN_PROGRESS</code> → <code>REVIEW</code> → <code>COMPLETED</code>.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">5</div>
+                <h3>Role-Based Access Control (RBAC)</h3>
+                <p>Implemented middleware to restrict access.
+                    <br><strong>Outcome:</strong> Members only see their data; Managers see their department; Super
+                    Admins see everything.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">6</div>
+                <h3>User Management</h3>
+                <p>Admin tools to manage the workforce.
+                    <br><strong>Features:</strong> Add User, Edit Credentials, Delete User (with Safe-Delete logic to
+                    preserve task history).
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">7</div>
+                <h3>Leaves & HRM</h3>
+                <p>Integrated Human Resources features.
+                    <br><strong>Features:</strong> Request Vacation/Permission, Manager Approval Dashboard, Leave
+                    Balance tracking.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">8</div>
+                <h3>Advanced Pipelines (Montage)</h3>
+                <p>Developed specialized workflows for the Video team.
+                    <br><strong>Features:</strong> "Finished Videos" queue, Multi-stage approval (Lead Login → Manager
+                    Review → Final Product).
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">9</div>
+                <h3>Analytics & Reporting</h3>
+                <p>Data visualization implementation.
+                    <br><strong>Features:</strong> Recharts integration, Daily Target logic, PDF Table exports, Weekly
+                    Momentum calculations.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">10</div>
+                <h3>Notifications & Search</h3>
+                <p>Connectivity features.
+                    <br><strong>Features:</strong> Real-time Notification bell with SQL-backed storage. Global Search
+                    (Ctrl+Shift) indexing users and tasks.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">11</div>
+                <h3>Internationalization (Localization)</h3>
+                <p>Full Arabic support.
+                    <br><strong>Features:</strong> <code>LanguageContext</code>, RTL layout adjustments, full
+                    translation of every static string in the app.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">12</div>
+                <h3>Gamification & Polish</h3>
+                <p>Final UX enhancements.
+                    <br><strong>Features:</strong> "Celebration" confetti for overachievers, "Skip Celebration"
+                    preference toggle, Sound effects, Smooth animations.
+                </p>
+            </div>
+        </section>
+
+        <section id="timetracking" class="card">
+            <h2>4. Precision Time Tracking Logic (Detailed)</h2>
+            <p>One of the system's core requirements is accurate work duration tracking. Here is specifically how it
+                works:</p>
+
+            <div class="detail-box">
+                <h3>Step 1: The "Start" Trigger</h3>
+                <p>When a user clicks <strong>"Start"</strong> on a Pending task:</p>
+                <ul>
+                    <li>The system captures the current Server Time.</li>
+                    <li>This timestamp is saved to the <code>startTime</code> field in the database.</li>
+                    <li>The UI immediately updates to show "In Progress".</li>
+                    <li><strong>Note:</strong> This locks the start time. It cannot be spoofed by client-side clock
+                        changes.</li>
+                </ul>
+            </div>
+
+            <div class="detail-box">
+                <h3>Step 2: The "Finish" Trigger</h3>
+                <p>When a user clicks <strong>"Finish"</strong>:</p>
+                <ul>
+                    <li>The user <strong>must</strong> provide a URL (e.g., Google Drive link).</li>
+                    <li>The system captures the current Server Time as <code>endTime</code>.</li>
+                    <li>The status moves to <code>REVIEW</code>.</li>
+                </ul>
+            </div>
+
+            <div class="detail-box">
+                <h3>Step 3: Duration Calculation</h3>
+                <p>The system automatically calculates the total work duration:</p>
+                <code>Duration = (endTime - startTime)</code>
+                <p>This value is stored in minutes. It is used in the <strong>Analytics</strong> page to show
+                    productivity metrics (e.g., "Average time per video").</p>
+            </div>
+        </section>
+
+        <section id="features" class="card">
+            <h2>5. Detailed Feature Manual</h2>
+
+            <h3>5.1 Task Management Workflow</h3>
+            <p>This is the primary function of the app for daily operations.</p>
+            <h4>Scenario: A Manager assigns a video to a Member</h4>
+            <ol>
+                <li><strong>Assignment:</strong> Manager clicks "+ New Task", selects "Content Writing", sets Due Date,
+                    selects User.</li>
+                <li><strong>Notification:</strong> The User sees a red badge on the Bell icon "New Task Assigned".</li>
+                <li><strong>Execution:</strong>
+                    <ul>
+                        <li>User logs in, sees task in "My Tasks".</li>
+                        <li>User clicks <strong>Start</strong>. (Time tracking begins).</li>
+                        <li>User works outside the app (Word/Premiere).</li>
+                        <li>User clicks <strong>Finish</strong>, pastes link. (Time tracking ends).</li>
+                    </ul>
+                </li>
+                <li><strong>Review:</strong>
+                    <ul>
+                        <li>Manager sees task in "Pending Review" list.</li>
+                        <li>Manager clicks link. Checks work.</li>
+                        <li><strong>Option A (Approve):</strong> Task becomes "Completed". User gets credit towards
+                            Daily Target.</li>
+                        <li><strong>Option B (Return):</strong> Manager writes comment "Fix intro". Task status becomes
+                            <code>EDITS_REQUESTED</code>. Member gets notified.
+                        </li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>5.2 The "Finished Videos" Pipeline</h3>
+            <p>A special view strictly for the Montage department to handle large video files.</p>
+            <ul>
+                <li><strong>Entry:</strong> When a generic Montage task is marked "Finish", it enters the
+                    <strong>Finished Videos</strong> queue.
+                </li>
+                <li><strong>Review:</strong> The Manager can view the video details.</li>
+                <li><strong>Action "Return":</strong> Sends it back to the editor.</li>
+                <li><strong>Action "Approve Final":</strong> Moves it to the <strong>Approved Products</strong> gallery.
+                    This represents the "Shippable" product library.</li>
+            </ul>
+
+            <h3>5.3 Leaves & Permissions</h3>
+            <p>HR integration prevents "Ghosting" (absent employees affecting targets).</p>
+            <ul>
+                <li><strong>Permissions:</strong> Short leaves (e.g., "Doctor Appointment"). Max 4 hours.</li>
+                <li><strong>Vacations:</strong> Full day absences.</li>
+                <li><strong>Logic:</strong> Manager approval is required. Once approved, the leave is logged in the
+                    database for payroll reference.</li>
+            </ul>
+
+            <h3>5.4 Analytics & Gamification</h3>
+            <p>To encourage high performance:</p>
+            <ul>
+                <li><strong>Daily Target:</strong> Default is 5. Can be customized per user.</li>
+                <li><strong>Progress Bar:</strong> Fills up as tasks are approved.</li>
+                <li><strong>Overachievement:</strong> If a user does Target + 1, a <strong>Global Celebration</strong>
+                    (Confetti + Sound) triggers for all online users.</li>
+                <li><strong>Weekly Momentum:</strong> A chart showing the last 7 days of completion counts.</li>
+            </ul>
+        </section>
+
+        <section id="roles" class="card">
+            <h2>6. User Roles Matrix</h2>
+            <p>A strict permissions table defining who can do what.</p>
+            <table>
+                <tr>
+                    <th>Capability</th>
+                    <th>Member</th>
+                    <th>Team Leader</th>
+                    <th>Manager</th>
+                    <th>Super Admin</th>
+                </tr>
+                <tr>
+                    <td>View Own Tasks</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>View Department Tasks</td>
+                    <td>❌</td>
+                    <td>✅ (Own Dept)</td>
+                    <td>✅ (All Depts)</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Create/Assign Tasks</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Approve/Return Tasks</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Manage Leaves</td>
+                    <td>❌ (Request only)</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>Manage Users (Add/Delete)</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>View Only</td>
+                    <td>✅</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="data" class="card">
+            <h2>7. Data Dictionary (Database Schema)</h2>
+            <p>Technical breakdown of the actual data fields stored in `dev.db`.</p>
+
+            <h3>User Table</h3>
+            <ul>
+                <li><code>id</code> (UUID): Unique identifier.</li>
+                <li><code>username/password</code>: Credentials.</li>
+                <li><code>role</code>: Enum (MEMBER, TEAM_LEADER, MANAGER, SUPER_ADMIN).</li>
+                <li><code>dailyTarget</code>: Integer (Default 5).</li>
+                <li><code>showCelebrations</code>: Boolean (Preference).</li>
+            </ul>
+
+            <h3>Task Table</h3>
+            <ul>
+                <li><code>status</code>: Enum (PENDING, IN_PROGRESS, REVIEW, EDITS_REQUESTED, COMPLETED).</li>
+                <li><code>startTime</code>: DateTime (Exact moment "Start" was clicked).</li>
+                <li><code>endTime</code>: DateTime (Exact moment "Finish" was clicked).</li>
+                <li><code>submissionLink</code>: String (Required to finish).</li>
+                <li><code>assigneeId</code>: Relation to User.</li>
+            </ul>
+
+            <h3>Leave Table</h3>
+            <ul>
+                <li><code>type</code>: Enum (VACATION_ANNUAL, VACATION_CASUAL, PERMISSION).</li>
+                <li><code>hours</code>: Float (Used if type is PERMISSION).</li>
+                <li><code>status</code>: Enum (PENDING, APPROVED, REJECTED).</li>
+            </ul>
+        </section>
+
+        <section id="installation" class="card">
+            <h2>8. Installation & Maintenance Guide</h2>
+            <div class="alert">
+                <strong>Note:</strong> This section is essential for IT Support.
+            </div>
+
+            <h3>Running Locally</h3>
+            <pre><code>
+# 1. Install Dependencies
+npm install
+
+# 2. Setup Database (Generates Client & Creates Tables)
+npx prisma generate
+npx prisma db push
+
+# 3. Start Server
+npm run dev
+# Access at: http://localhost:3000
+        </code></pre>
+
+            <h3>Maintenance Tasks</h3>
+            <ul>
+                <li><strong>Backup:</strong> Copy the <code>dev.db</code> file in the root folder to a secure location
+                    weekly.</li>
+                <li><strong>Schema Updates:</strong> If you edit <code>prisma/schema.prisma</code>, run
+                    <code>npx prisma db push</code> to apply changes.
+                </li>
+                <li><strong>Resetting Passwords:</strong> Log in as Super Admin → Go to Manage Users → Click Edit on the
+                    user → Set new password.</li>
+            </ul>
+        </section>
+
+        <footer style="text-align: center; color: #64748b; margin-top: 50px; padding-bottom: 20px;">
+            <p>&copy; 2025 Awqaf AI Team. Built with Icarus System.</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

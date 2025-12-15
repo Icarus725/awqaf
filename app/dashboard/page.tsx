@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma'
 import { getSession } from '@/lib/auth'
 import DashboardClient from './DashboardClient'
 
+export const dynamic = 'force-dynamic'
+
 export default async function DashboardPage() {
     const session = await getSession()
 
@@ -28,7 +30,13 @@ export default async function DashboardPage() {
         include: {
             assignee: { select: { name: true } },
             createdBy: { select: { name: true } }, // Fetch assigner name
-            comments: { select: { id: true } }
+
+            comments: {
+                include: {
+                    author: { select: { name: true } }
+                },
+                orderBy: { createdAt: 'desc' }
+            }
         },
         orderBy: { createdAt: 'desc' }
     })
@@ -56,19 +64,22 @@ export default async function DashboardPage() {
 
     const users = await prisma.user.findMany({
         where: userWhereClause,
-        select: { id: true, name: true, role: true },
+        select: { id: true, name: true, role: true, department: true },
         orderBy: { name: 'asc' }
     })
 
-    // Fetch current user details for dailyTarget
+    // Fetch current user details for dailyTarget and Name
     let currentDailyTarget = 5
+    let currentUserName = session?.name || 'User' // Fallback
+
     if (session?.userId) {
         const currentUser = await prisma.user.findUnique({
             where: { id: session.userId },
-            select: { dailyTarget: true }
+            select: { dailyTarget: true, name: true }
         })
-        if (currentUser?.dailyTarget) {
-            currentDailyTarget = currentUser.dailyTarget
+        if (currentUser) {
+            if (currentUser.dailyTarget) currentDailyTarget = currentUser.dailyTarget
+            if (currentUser.name) currentUserName = currentUser.name
         }
     }
 
@@ -80,6 +91,7 @@ export default async function DashboardPage() {
             userDepartment={session?.department}
             users={users}
             dailyTarget={currentDailyTarget}
+            userName={currentUserName}
         />
     )
 }

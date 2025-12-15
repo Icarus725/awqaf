@@ -5,9 +5,11 @@ import { Pencil, Trash2, Eye, EyeOff, Shield, User, Key, Building, UserPlus } fr
 import { updateUser, deleteUser } from '@/actions/users'
 import { useRouter } from 'next/navigation'
 import CreateUserModal from '@/components/CreateUserModal'
+import { useLanguage } from '@/components/LanguageContext'
 
 export default function UserManagementClient({ users, currentUserRole }: { users: any[], currentUserRole: string }) {
     const router = useRouter()
+    const { t } = useLanguage()
     const [editingUser, setEditingUser] = useState<any>(null)
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -59,7 +61,7 @@ export default function UserManagementClient({ users, currentUserRole }: { users
             setEditingUser(null)
             router.refresh()
         } else {
-            alert('Failed to update user')
+            alert(t('users.action.updateError'))
         }
     }
 
@@ -75,7 +77,7 @@ export default function UserManagementClient({ users, currentUserRole }: { users
             setUserToDelete(null)
             router.refresh()
         } else {
-            alert('Failed to delete user')
+            alert(t('users.action.deleteError'))
         }
     }
 
@@ -89,16 +91,39 @@ export default function UserManagementClient({ users, currentUserRole }: { users
         }
     }
 
+    // Maps role to translated string
+    const getRoleTranslation = (role: string) => {
+        switch (role) {
+            case 'SUPER_ADMIN': return t('role.superAdmin');
+            case 'MANAGER': return t('role.manager');
+            case 'TEAM_LEADER': return t('role.teamLeader');
+            case 'MEMBER': return t('role.member');
+            default: return role.replace('_', ' ');
+        }
+    }
+
+    // Helper to translate departments
+    const getDepartmentTranslation = (dept: string | null) => {
+        if (!dept) return '-';
+        switch (dept) {
+            case 'SHARII_WRITING': return t('dept.shariiWriting');
+            case 'CONTENT_WRITING': return t('dept.contentWriting');
+            case 'AI_VIDEO_PRODUCTION': return t('dept.aiVideoProduction');
+            case 'MONTAGE': return t('dept.montage');
+            default: return dept.replace(/_/g, ' ').toLowerCase();
+        }
+    }
+
     return (
         <div className="space-y-6">
             <div className="flex justify-end">
-                {currentUserRole === 'SUPER_ADMIN' && (
+                {(currentUserRole === 'SUPER_ADMIN' || currentUserRole === 'MANAGER') && (
                     <button
                         onClick={() => setIsCreateModalOpen(true)}
                         className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors text-sm font-medium shadow-sm"
                     >
                         <UserPlus className="w-4 h-4" />
-                        Add User
+                        {t('users.addUser')}
                     </button>
                 )}
             </div>
@@ -108,12 +133,12 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider">
-                                <th className="p-4">User</th>
-                                <th className="p-4">Role</th>
-                                <th className="p-4">Department</th>
-                                {currentUserRole === 'SUPER_ADMIN' && <th className="p-4">Credentials</th>}
-                                <th className="p-4 text-center">Target</th>
-                                {currentUserRole === 'SUPER_ADMIN' && <th className="p-4 text-right">Actions</th>}
+                                <th className="p-4">{t('users.table.user')}</th>
+                                <th className="p-4">{t('users.table.role')}</th>
+                                <th className="p-4">{t('users.table.department')}</th>
+                                {currentUserRole === 'SUPER_ADMIN' && <th className="p-4">{t('users.table.credentials')}</th>}
+                                <th className="p-4 text-center">{t('users.table.target')}</th>
+                                {currentUserRole === 'SUPER_ADMIN' && <th className="p-4 text-right">{t('users.table.actions')}</th>}
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
@@ -132,12 +157,12 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                                     </td>
                                     <td className="p-4">
                                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getRoleBadge(user.role)}`}>
-                                            {user.role.replace('_', ' ')}
+                                            {getRoleTranslation(user.role)}
                                         </span>
                                     </td>
                                     <td className="p-4">
                                         <div className="text-sm text-slate-600 capitalize">
-                                            {user.department ? user.department.replace(/_/g, ' ').toLowerCase() : '-'}
+                                            {getDepartmentTranslation(user.department)}
                                         </div>
                                     </td>
                                     {currentUserRole === 'SUPER_ADMIN' && (
@@ -158,13 +183,13 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                                     <td className="p-4 text-center">
                                         <span className="font-medium text-slate-700">{user.dailyTarget}</span>
                                     </td>
-                                    {currentUserRole === 'SUPER_ADMIN' && (
+                                    {(currentUserRole === 'SUPER_ADMIN' || currentUserRole === 'MANAGER') && (
                                         <td className="p-4 text-right">
                                             <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                 <button
                                                     onClick={() => handleEditClick(user)}
                                                     className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors tooltip"
-                                                    title="Edit User"
+                                                    title={t('users.editTitle')}
                                                 >
                                                     <Pencil size={18} />
                                                 </button>
@@ -172,7 +197,7 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                                                 <button
                                                     onClick={() => handleDeleteClick(user.id)}
                                                     className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors tooltip"
-                                                    title="Delete User"
+                                                    title={t('users.deleteTitle')}
                                                 >
                                                     <Trash2 size={18} />
                                                 </button>
@@ -184,7 +209,7 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                             {users.length === 0 && (
                                 <tr>
                                     <td colSpan={6} className="p-8 text-center text-slate-500">
-                                        No users found.
+                                        {t('users.noUsers')}
                                     </td>
                                 </tr>
                             )}
@@ -206,14 +231,14 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
                     <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden">
                         <div className="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                            <h3 className="font-bold text-lg text-slate-800">Edit User</h3>
+                            <h3 className="font-bold text-lg text-slate-800">{t('users.editTitle')}</h3>
                             <button onClick={() => setEditingUser(null)} className="text-slate-400 hover:text-slate-600">&times;</button>
                         </div>
 
                         <form onSubmit={handleSave} className="p-6 space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Full Name</label>
+                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">{t('userModal.fullName')}</label>
                                     <input
                                         value={formData.name}
                                         onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -221,7 +246,7 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Username</label>
+                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">{t('userModal.username')}</label>
                                     <input
                                         value={formData.username}
                                         onChange={e => setFormData({ ...formData, username: e.target.value })}
@@ -231,7 +256,7 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Password</label>
+                                <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">{t('userModal.password')}</label>
                                 <div className="relative">
                                     <input
                                         value={formData.password}
@@ -245,41 +270,44 @@ export default function UserManagementClient({ users, currentUserRole }: { users
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Role</label>
+                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">{t('userModal.role')}</label>
                                     <select
                                         value={formData.role}
                                         onChange={e => setFormData({ ...formData, role: e.target.value })}
                                         className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white"
                                     >
-                                        <option value="MEMBER">Member</option>
-                                        <option value="TEAM_LEADER">Team Leader</option>
-                                        <option value="MANAGER">Manager</option>
-                                        <option value="SUPER_ADMIN">Super Admin</option>
+                                        <option value="MEMBER">{t('role.member')}</option>
+                                        <option value="TEAM_LEADER">{t('role.teamLeader')}</option>
+                                        <option value="MANAGER">{t('role.manager')}</option>
+                                        <option value="SUPER_ADMIN">{t('role.superAdmin')}</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Daily Target</label>
+                                    <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">{t('userModal.dailyTarget')}</label>
                                     <input
                                         type="number"
                                         value={formData.dailyTarget}
-                                        onChange={e => setFormData({ ...formData, dailyTarget: parseInt(e.target.value) })}
+                                        onChange={e => {
+                                            const val = parseInt(e.target.value)
+                                            setFormData({ ...formData, dailyTarget: isNaN(val) ? 0 : val })
+                                        }}
                                         className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">Department</label>
+                                <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">{t('userModal.department')}</label>
                                 <select
                                     value={formData.department}
                                     onChange={e => setFormData({ ...formData, department: e.target.value })}
                                     className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white"
                                 >
-                                    <option value="">None</option>
-                                    <option value="SHARII_WRITING">Sharii Writing</option>
-                                    <option value="CONTENT_WRITING">Content Writing</option>
-                                    <option value="AI_VIDEO_PRODUCTION">AI Video Production</option>
-                                    <option value="MONTAGE">Montage</option>
+                                    <option value="">{t('userModal.none')}</option>
+                                    <option value="SHARII_WRITING">{t('dept.shariiWriting')}</option>
+                                    <option value="CONTENT_WRITING">{t('dept.contentWriting')}</option>
+                                    <option value="AI_VIDEO_PRODUCTION">{t('dept.aiVideoProduction')}</option>
+                                    <option value="MONTAGE">{t('dept.montage')}</option>
                                 </select>
                             </div>
 
@@ -289,14 +317,14 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                                     onClick={() => setEditingUser(null)}
                                     className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
                                 >
-                                    Cancel
+                                    {t('action.cancel')}
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={isLoading}
                                     className="px-4 py-2 text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors disabled:opacity-50"
                                 >
-                                    {isLoading ? 'Saving...' : 'Save Changes'}
+                                    {isLoading ? t('modal.saving') : t('modal.save')}
                                 </button>
                             </div>
                         </form>
@@ -311,23 +339,23 @@ export default function UserManagementClient({ users, currentUserRole }: { users
                         <div className="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
                             <Trash2 size={24} />
                         </div>
-                        <h3 className="font-bold text-lg text-slate-800 mb-2">Delete User?</h3>
+                        <h3 className="font-bold text-lg text-slate-800 mb-2">{t('users.deleteTitle')}</h3>
                         <p className="text-slate-500 text-sm mb-6">
-                            Are you sure you want to delete this user? This action cannot be undone.
+                            {t('users.deleteConfirm')}
                         </p>
                         <div className="flex gap-3 justify-center">
                             <button
                                 onClick={() => setIsDeleteModalOpen(false)}
                                 className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
                             >
-                                Cancel
+                                {t('action.cancel')}
                             </button>
                             <button
                                 onClick={handleConfirmDelete}
                                 disabled={isLoading}
                                 className="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors disabled:opacity-50"
                             >
-                                {isLoading ? 'Deleting...' : 'Delete User'}
+                                {isLoading ? t('users.action.deleting') : t('users.action.delete')}
                             </button>
                         </div>
                     </div>

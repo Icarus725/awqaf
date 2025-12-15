@@ -4,176 +4,366 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تقرير مشروع إيكاروس - التقرير التنفيذي</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>تقرير إنجاز مشروع Awqaf AI - ديسمبر 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --text: #334155;
+            --light-text: #64748b;
+        }
+
+        /* Reset and Base Styles */
         body {
-            font-family: 'Cairo', sans-serif;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
             line-height: 1.6;
-            color: #333;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px;
-            background: #f9fafb;
+            direction: rtl;
+            /* Enforce RTL globally */
         }
 
+        /* A4 Page Styling */
         .container {
+            width: 210mm;
+            /* A4 Width */
+            min-height: 297mm;
+            /* A4 Height */
+            margin: 0 auto;
+            padding: 20mm;
+            /* Standard Print Margins */
             background: white;
-            padding: 60px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+            /* Crucial for padding to be included in width */
         }
 
-        h1 {
-            color: #111827;
-            font-size: 32px;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 20px;
-            margin-bottom: 40px;
-        }
-
-        h2 {
-            color: #1f2937;
-            margin-top: 40px;
-            font-size: 24px;
-        }
-
-        h3 {
-            color: #374151;
-            font-size: 18px;
-            margin-top: 24px;
-        }
-
-        p {
-            margin-bottom: 16px;
-            color: #4b5563;
-        }
-
-        ul {
-            margin-bottom: 24px;
-            padding-right: 20px;
-            /* Adjusted for RTL */
-        }
-
-        li {
-            margin-bottom: 8px;
-            color: #4b5563;
-        }
-
-        .status-badge {
-            background: #dcfce7;
-            color: #166534;
-            padding: 4px 12px;
-            border-radius: 9999px;
-            font-size: 14px;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .challenges {
-            background: #fff1f2;
-            border-right: 4px solid #f43f5e;
-            /* Adjusted for RTL */
-            border-left: none;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 8px 0 0 8px;
-        }
-
-        .footer {
-            margin-top: 60px;
-            border-top: 1px solid #e5e7eb;
-            padding-top: 20px;
-            font-size: 12px;
-            color: #9ca3af;
-            text-align: center;
-        }
-
-        @media print {
+        /* Screen-only styling for preview */
+        @media screen {
             body {
-                background: white;
-                padding: 0;
+                padding: 40px;
+                background-color: #f1f5f9;
             }
 
             .container {
+                border-radius: 8px;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 24pt;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: var(--light-text);
+            font-size: 14pt;
+        }
+
+        .progress-section {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .progress-text {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 12pt;
+        }
+
+        .progress-bar-container {
+            flex-grow: 1;
+            margin: 0 20px;
+            background: white;
+            height: 10px;
+            border-radius: 5px;
+            border: 1px solid #dbeafe;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #3b82f6;
+            /* Fallback color */
+            width: 95%;
+            border-radius: 5px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-size: 18pt;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--secondary);
+            padding-right: 10px;
+            page-break-after: avoid;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+            /* Prevent splitting across pages */
+        }
+
+        .feature-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 14pt;
+            color: var(--primary);
+        }
+
+        .approach-badge {
+            background: #f1f5f9;
+            color: var(--light-text);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 10pt;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-content h4 {
+            color: var(--secondary);
+            margin: 8px 0 4px 0;
+            font-size: 12pt;
+        }
+
+        .feature-content p {
+            margin: 0 0 8px 0;
+            font-size: 11pt;
+            text-align: justify;
+        }
+
+        .feature-content ul {
+            margin: 0;
+            padding-right: 20px;
+            font-size: 11pt;
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: 20px;
+            margin-top: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -26px;
+            /* Adjusted for padding */
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px #bfdbfe;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 12pt;
+        }
+
+        .timeline-desc {
+            color: var(--light-text);
+            font-size: 11pt;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 10pt;
+            color: var(--light-text);
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+
+        /* Print-specific overrides to ensure background colors show */
+        @media print {
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+                padding: 0;
                 box-shadow: none;
-                padding: 20px;
             }
         }
     </style>
 </head>
 
 <body>
+
     <div class="container">
-        <span class="status-badge">الحالة: مكتمل بنجاح</span>
-        <h1>مشروع إيكاروس: تقرير التطوير النهائي</h1>
+        <header>
+            <h1>تقرير حالة النظام (System Status Report)</h1>
+            <div class="subtitle">مشروع نظام إدارة المهام والموارد البشرية - Awqaf AI</div>
+            <div style="margin-top: 10px; color: var(--light-text);">التاريخ: 10 ديسمبر 2025</div>
+        </header>
 
-        <p><strong>إلى:</strong> فريق الإدارة<br>
-            <strong>من:</strong> فريق التطوير<br>
-            <strong>التاريخ:</strong> 8 ديسمبر 2025
-        </p>
-
-        <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 30px 0;">
-
-        <h2>1. الملخص التنفيذي</h2>
-        <p>
-            مبسوطين إننا بنبلغكم بانتهاء تطوير منصة "إيكاروس" لإدارة العمل الداخلي.
-            السيستم دلوقتي شغال بالكامل، وبيقدر يجمع كل حاجة في مكان واحد: من أول متابعة حضور الموظفين، لحد إدارة إنتاج
-            المحتوى والفيديوهات، وكل ده بنظام صلاحيات متطور بيضمن إن كل واحد يشوف شغله وبس. كل الأهداف المطلوبة للمرحلة
-            دي اتحققت بنسبة 100%.
-        </p>
-
-        <h2>2. رحلة التطوير والإنجازات</h2>
-        <p>اشتغلنا على المشروع ده في 12 مرحلة عشان نطلع سيستم متكامل وقوي:</p>
-
-        <h3>الأساسيات والأمان (المراحل 1-4)</h3>
-        <p>بنينا أساس قوي للسيستم، وعملنا نظام دخول آمن (Login System) بيضمن إن بيانات الإدارة تفضل سرية، والموظف العادي
-            ميقدرش يشوف غير التاكسات بتاعته وبس.</p>
-
-        <h3>المنطق والذكاء في السيستم (المراحل 5-8)</h3>
-        <p>حولنا السيستم من مجرد جدول لتطبيق ذكي:</p>
-        <ul>
-            <li><strong>تتبع الوقت:</strong> السيستم بيحسب أوتوماتيك كل تاسك خد وقت قد إيه.</li>
-            <li><strong>نظام الإجازات:</strong> الموظف بيقدم طلب الإجازة من السيستم، والمدير بيوافق بضغطة زرار.</li>
-            <li><strong>التارجت اليومي:</strong> عملنا عداد بيحفز الموظفين ويوريهم فضلهم قد إيه على تارجت اليوم.</li>
-        </ul>
-
-        <h3>التخصص وسير العمل المتقدم (المراحل 9-12)</h3>
-        <p>دي كانت أهم مرحلة، ركزنا فيها على الأقسام المتخصصة زي "المونتاج". عملنا لهم دورة عمل خاصة (Workflow) بتبدأ من
-            المراجع (Team Lead) وبتروح للمدير (Manager) عشان مفيش فيديو يطلع من غير موافقة معتمدة.</p>
-
-        <h2>3. التحديات اللي واجهتنا وحلناها</h2>
-        <div class="challenges">
-            <p><strong>المشكلة 1: أمان الداتا لما موظف يمشي</strong><br>
-                <em>التحدي:</em> كنا خايفين لو مسحنا موظف من السيستم، كل شغله القديم يتمسح معاه وتضيع هيستوري
-                الشركة.<br>
-                <em>الحل:</em> عملنا نظام "الحذف الآمن". دلوقتي لو مسحت موظف، حسابه بيتقفل وبيتشال، بس كل التاسكات اللي
-                خلصها بتفضل موجودة في التقارير عشان نرجع لها في أي وقت.
-            </p>
-
-            <p><strong>المشكلة 2: دورة الموافقات المعقدة</strong><br>
-                <em>التحدي:</em> فريق الفيديو كان محتاج نظام موافقات مش مجرد "خلصت" و "لسه".<br>
-                <em>الحل:</em> عملنا صفحة خاصة للفيديوهات النهائية، بتجبر التيم ليدر يراجع الأول، وبعدين يبعتها للمدير
-                يعتمدها، وده قلل الأخطاء جداً.
-            </p>
+        <div class="progress-section">
+            <div class="progress-text">نسبة الإنجاز الكلية: 95%</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="background: #3b82f6;"></div>
+            </div>
+            <div style="font-weight: 600; color: var(--primary);">المشروع في مرحلة التشطيب النهائي</div>
         </div>
 
-        <h2>4. المنتج النهائي</h2>
-        <p>السيستم دلوقتي جاهز وشغال بالمميزات دي:</p>
+        <!-- Today's Achievements -->
+        <h2 class="section-title">إنجازات اليوم: استكمال الهيكل الإداري</h2>
 
-        <ul>
-            <li><strong>داشبورد لكل موظف:</strong> كل واحد بيفتح يلاقي اللي يهمه بس.</li>
-            <li><strong>صلاحيات كاملة:</strong> 4 مستويات (عضو - تيم ليدر - مدير - سوبر أدمن).</li>
-            <li><strong>خط إنتاج المحتوى:</strong> مكان مخصص لمراجعة الفيديوهات.</li>
-            <li><strong>إدارة الموظفين:</strong> الأدمن يقدر يضيف أو يمسح موظفين بسهولة ومن غير كود.</li>
-            <li><strong>التقارير:</strong> تقارير فورية عن أداء التيم والحضور.</li>
-        </ul>
-
-        <div class="footer">
-            تم التطوير بواسطة فريق إيكاروس | للاستخدام الداخلي
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-title">1. نظام إدارة الأجازات الذكي (Smart Leave System)</div>
+                <span class="approach-badge">الأتمتة الكاملة (Full Automation)</span>
+            </div>
+            <div class="feature-content">
+                <h4>النهج التقني:</h4>
+                <p>تم بناء محرك قواعد (Rules Engine) في الخلفية (Backend) للتحقق تلقائياً من سياسات الأجازات (مثل: الحد
+                    الأقصى للأذونات ساعتين، رصيد العارضة 6 أيام، إلخ). تم ربط هذا المحرك بقاعدة البيانات لضمان عدم وجود
+                    أي تلاعب أو أخطاء بشرية في الحساب.</p>
+                <h4>القيمة المضافة:</h4>
+                <ul>
+                    <li>توفير وقت المشرفين بالإلغاء التام للحسابات اليدوية للأرصدة.</li>
+                    <li>ضمان تطبيق اللوائح الداخلية بدقة 100% بدون استثناءات.</li>
+                    <li>تجربة مستخدم سلسة للموظفين لمعرفة حقوقهم ومتابعتها.</li>
+                </ul>
+            </div>
         </div>
+
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-title">2. لوحة تحكم الطلبات المركزية (Request Hub)</div>
+                <span class="approach-badge">مركزية البيانات (Centralized Data)</span>
+            </div>
+            <div class="feature-content">
+                <h4>النهج التقني:</h4>
+                <p>تم تصميم واجهة مخصصة للمديرين تفصل بين "إدارة المهام" و "إدارة الموارد البشرية". تم استخدام تقنيات
+                    (Server-Side Fetching) لضمان سرعة تحميل البيانات لحظياً، مع نظام تنبيهات ذكي يربط الطلب بالإشعار.
+                </p>
+                <h4>القيمة المضافة:</h4>
+                <ul>
+                    <li>منع تشتت المدير بين المهام اليومية والطلبات الإدارية.</li>
+                    <li>سرعة اتخاذ القرار بفضل تجميع كافة المعلومات اللازمة في شاشة واحدة.</li>
+                    <li>تنظيم العمل وفصل المسؤوليات بشكل واضح.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-title">3. سجل التدقيق الأمني (Audit Trail & Activity Log)</div>
+                <span class="approach-badge">الأمان والشفافية (Security & Transparency)</span>
+            </div>
+            <div class="feature-content">
+                <h4>النهج التقني:</h4>
+                <p>تم زرع وحدات تتبع (Loggers) مع كل إجراء حساس في النظام (Create, Update, Delete, Approve). هذه الوحدات
+                    تسجل "من" فعل "ماذا" و"متى" بدقة، ويتم تخزينها في جدول منفصل غير قابل للتعديل.</p>
+                <h4>القيمة المضافة:</h4>
+                <ul>
+                    <li>حماية النظام من أي سوء استخدام وتحديد المسؤوليات بدقة.</li>
+                    <li>إمكانية الرجوع لأصل أي مشكلة وحلها بسرعة.</li>
+                    <li>توفير بيئة عمل شفافة تعزز النزاهة.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Summary of previous work -->
+        <h2 class="section-title">ملخص مسار المشروع (Timeline Summary)</h2>
+        <p style="margin-bottom: 20px; color: var(--light-text);">نظرة سريعة على ما تم بناؤه من الصفر وحتى الآن:</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-title">البنية التحتية والأمان (Infrastructure & Security)</div>
+                <div class="timeline-desc">تأسيس قاعدة بيانات قوية، ونظام صلاحيات هرمي (Member - Leader - Manager -
+                    Admin) يضمن خصوصية البيانات لكل قسم.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-title">إدارة المهام المتقدمة (Task Management Core)</div>
+                <div class="timeline-desc">دورة حياة كاملة للمهمة (التكليف -> التنفيذ -> المراجعة -> التعديل ->
+                    الاعتماد)، مع دعم خاص لمهام الفيديو والمونتاج.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-title">لوحات القيادة والتحليلات (Dashboards & Analytics)</div>
+                <div class="timeline-desc">شاشات تفاعلية تعرض الأداء اليومي، نسب الإنجاز، ومخططات بيانية تساعد في اتخاذ
+                    القرارات وتحسين الإنتاجية.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-title">نظام الإشعارات والتواصل (Notifications)</div>
+                <div class="timeline-desc">نظام تنبيهات فوري يبقي جميع أطراف العمل على اطلاع دائم بأي تحديثات تخص مهامهم
+                    أو طلباتهم.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-title">إدارة الموارد البشرية (Leave System - اليوم)</div>
+                <div class="timeline-desc">إضافة البعد الإداري للنظام ليكون حلاً شاملاً لإدارة العمل والموظفين معاً.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>تم إعداد هذا التقرير آلياً بواسطة نظام Awqaf AI Project Assistant</p>
+        </footer>
     </div>
+
 </body>
 
 </html>

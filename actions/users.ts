@@ -47,7 +47,7 @@ export async function createUser(data: any) {
                 password, // Plain text as requested
                 role,
                 department: department || null,
-                dailyTarget: dailyTarget ? parseInt(dailyTarget.toString()) : 5,
+                dailyTarget: (dailyTarget || dailyTarget === 0) ? parseInt(dailyTarget.toString()) : 5,
             }
         })
 
@@ -71,7 +71,7 @@ export async function updateUser(id: string, data: any) {
                 password,
                 role,
                 department: department || null,
-                dailyTarget: dailyTarget ? parseInt(dailyTarget.toString()) : 5,
+                dailyTarget: (dailyTarget || dailyTarget === 0) ? parseInt(dailyTarget.toString()) : 5,
             }
         })
 
@@ -94,5 +94,22 @@ export async function deleteUser(id: string) {
     } catch (error) {
         console.error('Error deleting user:', error)
         return { error: 'Failed to delete user' }
+    }
+}
+
+export async function toggleCelebrationPreference(enabled: boolean) {
+    const session = await import('@/lib/auth').then(m => m.getSession())
+    if (!session) return { error: 'Unauthorized' }
+
+    try {
+        // Use raw SQL because prisma generate likely failed/is locked
+        const intVal = enabled ? 1 : 0
+        await prisma.$executeRaw`UPDATE User SET showCelebrations = ${intVal} WHERE id = ${session.userId}`
+
+        revalidatePath('/dashboard')
+        return { success: true }
+    } catch (error) {
+        console.error('Error toggling preference:', error)
+        return { error: 'Failed' }
     }
 }

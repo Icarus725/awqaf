@@ -15,15 +15,15 @@ export default async function middleware(req: NextRequest) {
 
     // 3. Decrypt the session from the cookie
     const cookie = (await cookies()).get('session')?.value
-    const session = await decrypt(cookie)
+    const session = await decrypt(cookie || '')
 
     // 4. Redirect to /login if the user is not authenticated
-    if (isProtectedRoute && !session?.id) {
+    if (isProtectedRoute && !session?.userId && !session?.id) {
         return NextResponse.redirect(new URL('/', req.nextUrl))
     }
 
     // 5. Redirect to /dashboard if the user is authenticated
-    if (isPublicRoute && session?.id && path === '/') {
+    if (isPublicRoute && (session?.userId || session?.id) && path === '/') {
         return NextResponse.redirect(new URL('/dashboard', req.nextUrl))
     }
 

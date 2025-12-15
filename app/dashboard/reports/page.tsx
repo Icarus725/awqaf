@@ -10,7 +10,7 @@ export default async function ReportsPage() {
     const tasks = await prisma.task.findMany({
         where: {
             assigneeId: session?.userId,
-            status: { in: ['COMPLETED', 'REVIEW', 'EDITS_REQUESTED'] }
+            status: { in: ['COMPLETED', 'REVIEW', 'EDITS_REQUESTED', 'LEAD_REVIEW', 'MANAGER_REVIEW', 'APPROVED_PRODUCT'] }
         },
         orderBy: { updatedAt: 'desc' }
     })
@@ -20,14 +20,22 @@ export default async function ReportsPage() {
     const editsRequired = tasks.filter(t => t.status === 'EDITS_REQUESTED').length
     const acceptanceRate = totalTasks > 0 ? Math.round((acceptedTasks / totalTasks) * 100) : 0
 
+    // Fetch User Target
+    const user = await prisma.user.findUnique({
+        where: { id: session?.userId },
+        select: { dailyTarget: true }
+    })
+    const dailyTarget = user?.dailyTarget || 5
+
     return (
         <ReportsClient
             reportData={tasks}
-            totalTasks={totalTasks}
+            totalTasks={totalTasks} // These will be initial/all-time, but client can filter
             acceptedTasks={acceptedTasks}
             editsRequired={editsRequired}
             acceptanceRate={acceptanceRate}
             userName={session?.name || 'User'}
+            dailyTarget={dailyTarget}
         />
     )
 }

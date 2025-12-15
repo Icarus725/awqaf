@@ -17,7 +17,7 @@ export default async function FinishedVideosPage() {
 
     const tasks = await prisma.task.findMany({
         where: {
-            department: 'MONTAGE',
+            department: { in: ['MONTAGE', 'AI_VIDEO_PRODUCTION'] },
             status: { in: ['LEAD_REVIEW', 'MANAGER_REVIEW'] }
         },
         include: {

@@ -1,8 +1,12 @@
 import { getSession } from '@/lib/auth'
 import Sidebar from '@/components/Sidebar'
 import { redirect } from 'next/navigation'
-import { LogOut } from 'lucide-react'
-import { signOut } from '@/actions/auth'
+import GlobalSearch from '@/components/GlobalSearch'
+import { NotificationProvider } from '@/components/NotificationContext'
+import { LanguageProvider } from '@/components/LanguageContext'
+import CelebrationOverlay from '@/components/CelebrationOverlay'
+import DashboardHeader from '@/components/DashboardHeader'
+import { prisma } from '@/lib/prisma'
 
 export default async function DashboardLayout({
     children,
@@ -14,25 +18,41 @@ export default async function DashboardLayout({
         redirect('/')
     }
 
+    let showCelebrations = true
+    try {
+        // Fetch user preference using raw query (bypass potential type issues if schema gen failed)
+        const userPrefResults = await prisma.$queryRaw<{ showCelebrations: number }[]>`SELECT showCelebrations FROM User WHERE id = ${session.userId}`
+        if (userPrefResults && userPrefResults.length > 0) {
+            // SQLite returns 1/0 for boolean. undefined/null fallback to true (default) is handled if check fails
+            // If the column exists but is null, we assume true or false? Default in schema is true.
+            const val = userPrefResults[0].showCelebrations
+            showCelebrations = val === 1 || val === null // Assuming null implies default which is true? 
+            // Actually if db push happened, it should be 1. 
+            // If no column, this query throws, caught below.
+            if (val !== null && val !== undefined) {
+                showCelebrations = Boolean(val)
+            }
+        }
+    } catch (e) {
+        console.error("Failed to fetch user preference (likely schema mismatch or lock)", e)
+        // Default to true
+    }
+
     return (
-        <div className="flex min-h-screen bg-slate-50">
-            <Sidebar userRole={session.role} department={session.department} />
-            <div className="flex-1 flex flex-col min-w-0">
-                <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-end px-6 lg:px-8">
-                    <form action={async () => {
-                        'use server'
-                        await signOut()
-                    }}>
-                        <button className="flex items-center gap-2 text-slate-600 hover:text-red-600 transition-colors text-sm font-medium">
-                            <LogOut size={18} />
-                            Sign Out
-                        </button>
-                    </form>
-                </header>
-                <main className="flex-1 overflow-auto">
-                    {children}
-                </main>
-            </div>
-        </div>
+        <LanguageProvider>
+            <NotificationProvider>
+                <div className="flex min-h-screen bg-slate-50">
+                    <GlobalSearch />
+                    <CelebrationOverlay />
+                    <Sidebar userRole={session.role} department={session.department} />
+                    <div className="flex-1 flex flex-col min-w-0">
+                        <DashboardHeader initialShowCelebrations={showCelebrations} />
+                        <main className="flex-1 overflow-auto">
+                            {children}
+                        </main>
+                    </div>
+                </div>
+            </NotificationProvider>
+        </LanguageProvider>
     )
 }

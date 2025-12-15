@@ -24,8 +24,11 @@ model User {
   comments      Comment[]
   notifications Notification[]
   leaves        Leave[]
+  auditLogs     AuditLog[]
+  celebrations  Celebration[]
   
   dailyTarget   Int           @default(5)
+  showCelebrations Boolean    @default(true)
   
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
@@ -35,11 +38,14 @@ model Leave {
   id        String   @id @default(uuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type      String   // CASUAL, ANNUAL
+  type      String   // VACATION_CASUAL, VACATION_ANNUAL, PERMISSION
   startDate DateTime
   endDate   DateTime
+  days      Float?   // For vacations
+  hours     Float?   // For permissions
   reason    String?
   status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  managerComment String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -90,5 +96,26 @@ model Notification {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  action    String
+  entityType String
+  entityId  String
+  details   String?
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+}
+
+model Celebration {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message   String
   createdAt DateTime @default(now())
 }

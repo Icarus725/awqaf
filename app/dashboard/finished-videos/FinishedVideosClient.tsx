@@ -4,10 +4,12 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { updateTaskStatus, addComment } from '@/actions/task'
 import { PlayCircle, CheckCircle2, XCircle, MessageSquare } from 'lucide-react'
+import { useLanguage } from '@/components/LanguageContext'
 
 // Reuse styles or simplified card
 export default function FinishedVideosClient({ initialTasks, userRole, userId }: any) {
     const router = useRouter()
+    const { t, language } = useLanguage()
     const [tasks, setTasks] = useState(initialTasks)
     const [isLoading, setIsLoading] = useState<string | null>(null)
 
@@ -66,11 +68,11 @@ export default function FinishedVideosClient({ initialTasks, userRole, userId }:
 
     return (
         <div className="p-6">
-            <h1 className="text-2xl font-bold text-slate-900 mb-6">Finished Videos (Review Pipeline)</h1>
+            <h1 className="text-2xl font-bold text-slate-900 mb-6">{t('videos.title')}</h1>
 
             <div className="grid gap-6">
                 {visibleTasks.length === 0 && (
-                    <p className="text-slate-500">No videos pending review.</p>
+                    <p className="text-slate-500">{t('videos.noPending')}</p>
                 )}
 
                 {visibleTasks.map((task: any) => (
@@ -81,13 +83,13 @@ export default function FinishedVideosClient({ initialTasks, userRole, userId }:
                                     <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-700">
                                         {task.status.replace('_', ' ')}
                                     </span>
-                                    <span className="text-slate-400 text-sm">{new Date(task.updatedAt).toLocaleDateString()}</span>
+                                    <span className="text-slate-400 text-sm">{new Date(task.updatedAt).toLocaleDateString(language === 'ar' ? 'ar-EG' : 'en-US')}</span>
                                 </div>
                                 <h3 className="text-lg font-bold text-slate-900">{task.title}</h3>
                                 {task.description && <p className="text-slate-600 mt-1">{task.description}</p>}
                                 {task.submissionLink && (
                                     <a href={task.submissionLink} target="_blank" className="text-blue-600 hover:underline text-sm flex items-center gap-1 mt-2">
-                                        <PlayCircle size={16} /> View Video
+                                        <PlayCircle size={16} /> {t('videos.view')}
                                     </a>
                                 )}
                             </div>
@@ -103,7 +105,7 @@ export default function FinishedVideosClient({ initialTasks, userRole, userId }:
                                     </div>
                                 ))
                             ) : (
-                                <p className="text-xs text-slate-400 italic">No comments yet.</p>
+                                <p className="text-xs text-slate-400 italic">{t('videos.noComments')}</p>
                             )}
                         </div>
 
@@ -116,20 +118,20 @@ export default function FinishedVideosClient({ initialTasks, userRole, userId }:
                                     <>
                                         <button
                                             onClick={() => {
-                                                const note = prompt('Enter a reason for return:')
+                                                const note = prompt(t('videos.returnPrompt'))
                                                 if (note) handleAction(task.id, 'RETURN', note)
                                             }}
                                             disabled={isLoading === task.id}
                                             className="flex-1 px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-medium text-sm"
                                         >
-                                            Return (Request Edits)
+                                            {t('videos.return')}
                                         </button>
                                         <button
                                             onClick={() => handleAction(task.id, 'APPROVE')}
                                             disabled={isLoading === task.id}
                                             className="flex-1 px-4 py-2 bg-black text-white rounded-lg hover:bg-slate-800 font-medium text-sm flex items-center justify-center gap-2"
                                         >
-                                            {task.status === 'LEAD_REVIEW' ? 'Approve to Manager' : 'Approve Final Product'}
+                                            {task.status === 'LEAD_REVIEW' ? t('videos.approveManager') : t('videos.approveFinal')}
                                         </button>
                                     </>
                                 )}

@@ -22,7 +22,7 @@ export default function HomePage() {
         setError(result.error)
         setLoading(false)
       } else if (result?.success) {
-        router.push('/dashboard')
+        window.location.href = '/dashboard'
       }
     } catch (e) {
       // If it's a redirect, it might throw, but Next.js usually handles it.

@@ -1,16 +1,26 @@
 import { prisma } from '@/lib/prisma'
 import AnalyticsClient from './AnalyticsClient'
 
-export default async function AnalyticsPage() {
-    // 1. Fetch Users (Members)
+export const dynamic = 'force-dynamic'
+
+export default async function AnalyticsPage(props: { searchParams: Promise<{ department?: string }> }) {
+    const searchParams = await props.searchParams
+    const department = searchParams?.department === 'ALL' ? undefined : searchParams?.department
+
+    // 1. Fetch Users (Members) - Filter by Dept if provided
     const members = await prisma.user.findMany({
-        where: { role: 'MEMBER' },
-        select: { id: true, name: true }
+        where: {
+            role: 'MEMBER',
+            ...(department ? { department } : {})
+        },
+        select: { id: true, name: true, department: true }
     })
 
-    // 2. Fetch All Tasks (optimize by date range later if needed)
-    // For now, fetch all non-archived tasks to perform calculation
+    // 2. Fetch Tasks - Filter by Dept if provided
     const tasks = await prisma.task.findMany({
+        where: {
+            ...(department ? { department } : {})
+        },
         select: {
             id: true,
             title: true, // For detailed report
@@ -44,13 +54,23 @@ export default async function AnalyticsPage() {
     ].filter(d => d.value > 0)
 
     // Weekly Performance (Last 7 days)
-    const last7Days = Array.from({ length: 7 }, (_, i) => {
+    // Weekly Performance (Last 7 Working Days - Excluding Fri/Sat)
+    const lastWorkingDays = []
+    let daysLookback = 0
+    while (lastWorkingDays.length < 7 && daysLookback < 20) {
         const d = new Date()
-        d.setDate(d.getDate() - i)
-        return d.toDateString() // "Mon Dec 08 2025"
-    }).reverse()
+        d.setDate(d.getDate() - daysLookback)
+        const dayNum = d.getDay() // 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat
 
-    const weeklyPerformance = last7Days.map(dateStr => {
+        // Exclude Friday (5) and Saturday (6)
+        if (dayNum !== 5 && dayNum !== 6) {
+            lastWorkingDays.push(d.toDateString())
+        }
+        daysLookback++
+    }
+    const chartDates = lastWorkingDays.reverse()
+
+    const weeklyPerformance = chartDates.map(dateStr => {
         const dayTasks = tasks.filter(t => new Date(t.createdAt).toDateString() === dateStr)
         const completed = dayTasks.filter(t => t.status === 'COMPLETED').length
         const pending = dayTasks.filter(t => t.status !== 'COMPLETED').length
@@ -107,6 +127,7 @@ export default async function AnalyticsPage() {
             memberPerformance={memberPerformance}
             taskDistribution={taskDistribution}
             tasks={tasks} // Pass full task list for drill-down
+            currentDepartment={department || 'ALL'}
         />
     )
 }

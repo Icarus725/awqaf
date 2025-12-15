@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير نظام الأوقاف - تقرير النظام الشامل</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--secondary);
+            text-align: right;
+        }
+
+        header .container {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-top: 50px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: var(--text-dark);
+            margin-top: 30px;
+            font-weight: 700;
+            border-right: 4px solid var(--secondary);
+            padding-right: 10px;
+        }
+
+        .meta {
+            color: #94a3b8;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .phase {
+            position: relative;
+            padding-right: 30px;
+            margin-bottom: 40px;
+            border-right: 3px solid var(--border);
+        }
+
+        .phase.completed {
+            border-right-color: var(--accent);
+        }
+
+        .phase-number {
+            position: absolute;
+            right: -44px;
+            top: 0;
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            border: 4px solid var(--bg-light);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            font-size: 0.95em;
+        }
+
+        th,
+        td {
+            text-align: right;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #d63384;
+            font-size: 0.9em;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .alert {
+            background: #fffbeb;
+            border-right: 4px solid #f59e0b;
+            color: #92400e;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .toc {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        @media print {
+            @page {
+                margin: 20mm;
+                size: A4;
+            }
+
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white;
+                font-size: 11pt;
+            }
+
+            .container {
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            header {
+                background: white !important;
+                color: black !important;
+                padding: 0 0 20px 0 !important;
+                margin-bottom: 30px !important;
+                border-bottom: 2px solid var(--primary) !important;
+                text-align: center;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header h1 {
+                color: var(--primary) !important;
+                font-size: 24pt;
+                margin-bottom: 10px;
+            }
+
+            header .container {
+                padding: 0 !important;
+            }
+
+            .card,
+            .toc {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin-bottom: 20px !important;
+                width: 100% !important;
+                break-inside: auto !important;
+            }
+
+            h2 {
+                color: var(--primary) !important;
+                border-bottom: 1px solid #ccc;
+                padding-bottom: 5px;
+                margin-top: 30px;
+                page-break-after: avoid;
+            }
+
+            .phase {
+                margin-right: 10px !important;
+                padding-right: 20px !important;
+                border-right: 2px solid #ccc !important;
+                break-inside: avoid;
+            }
+
+            .phase-number {
+                right: -33px !important;
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+                background-color: var(--accent) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                border: 1px solid white !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            footer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1>تقرير نظام الأوقاف</h1>
+            <div class="meta">
+                <strong>المشروع:</strong> متتبع إنتاج محتوى الذكاء الاصطناعي بوزارة الأوقاف<br>
+                <strong>الإصدار:</strong> 1.0 (جاهز للإنتاج)<br>
+                <strong>التاريخ:</strong> 15 ديسمبر 2025
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="toc">
+            <h3>جدول المحتويات</h3>
+            <ul>
+                <li><a href="#overview">1. نظرة عامة تنفيذية</a></li>
+                <li><a href="#architecture">2. البنية التقنية</a></li>
+                <li><a href="#history">3. مراحل التطوير (1-12)</a></li>
+                <li><a href="#timetracking">4. منطق تتبع الوقت الدقيق</a></li>
+                <li><a href="#features">5. دليل الميزات التفصيلي</a></li>
+                <li><a href="#roles">6. مصفوفة أدوار المستخدمين</a></li>
+                <li><a href="#data">7. قاموس البيانات</a></li>
+                <li><a href="#installation">8. دليل التثبيت</a></li>
+            </ul>
+        </div>
+
+        <section id="overview" class="card">
+            <h2>1. نظرة عامة تنفيذية</h2>
+            <p>نظام "إيكاروس" هو تطبيق ويب مصمم خصيصاً وعالي الأداء لرقمنة وتبسيط سير عمل <strong>فريق إنتاج محتوى
+                    الذكاء الاصطناعي</strong> في وزارة الأوقاف المصرية. على عكس جداول البيانات الثابتة أو الأدوات
+                العامة، تم تصميم هذا النظام ليتوافق تماماً مع العمليات الهرمية والإبداعية للمنظمة.</p>
+            <p>يحل النظام ثلاث مشكلات رئيسية:</p>
+            <ol>
+                <li><strong>المساءلة:</strong> يتتبع بدقة متى يبدأ كل مهمة، ومتى تنتهي، ومدتها، مما يوفر مقاييس أداء لا
+                    يمكن إنكارها.</li>
+                <li><strong>التحكم في سير العمل:</strong> يفرض مسار "قيد الانتظار ← المراجعة ← الموافقة" الصارم، مما
+                    يضمن عدم نشر أي محتوى دون مراجعة المدير.</li>
+                <li><strong>الروح المعنوية للفريق:</strong> يضفي طابع الألعاب (Gamification) على الإنتاجية من خلال
+                    الأهداف المرئية، وتتبع الزخم، وأحداث الاحتفال.</li>
+            </ol>
+        </section>
+
+        <section id="architecture" class="card">
+            <h2>2. البنية التقنية</h2>
+            <p>تم بناء النظام على حزمة تقنية حديثة وآمنة مصممة للموثوقية والسرعة.</p>
+            <table>
+                <tr>
+                    <th>المكون</th>
+                    <th>التقنية</th>
+                    <th>سبب الاختيار</th>
+                </tr>
+                <tr>
+                    <td><strong>إطار العمل</strong></td>
+                    <td>Next.js 14 (App Router)</td>
+                    <td>يوفر عرضاً من جانب الخادم للسرعة و "Server Actions" لمنطق الواجهة الخلفية الآمن دون نقاط نهاية
+                        API منفصلة.</td>
+                </tr>
+                <tr>
+                    <td><strong>قاعدة البيانات</strong></td>
+                    <td>SQLite</td>
+                    <td>قاعدة بيانات مدمجة، خالية من التأخير، مثالية للنشر الداخلي. لا تتطلب صيانة خادم خارجي.</td>
+                </tr>
+                <tr>
+                    <td><strong>ORM</strong></td>
+                    <td>Prisma</td>
+                    <td>يضمن سلامة الأنواع. وبشكل محدد، يدير العلاقات بين <code>User</code> (المستخدم)، و
+                        <code>Task</code> (المهمة)، و <code>Department</code> (القسم) بكفاءة.</td>
+                </tr>
+                <tr>
+                    <td><strong>التصميم</strong></td>
+                    <td>Tailwind CSS</td>
+                    <td>يسمح بتطوير سريع لواجهة المستخدم مع نظام تصميم متسق (الألوان، التباعد، الخطوط).</td>
+                </tr>
+                <tr>
+                    <td><strong>الأحداث الداخلية</strong></td>
+                    <td>Audit Logging</td>
+                    <td>يتم تسجيل كل إجراء حاسم (إنشاء، تحديث، حذف) في جدول <code>AuditLog</code> منفصل للمساءلة.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="history">
+            <h2>3. تاريخ التطوير والمراحل</h2>
+            <p>تم تنفيذ المشروع في 12 مرحلة متميزة، تطور من نموذج أولي أساسي إلى نظام معرب بالكامل وجاهز للإنتاج.</p>
+
+            <div class="phase completed">
+                <div class="phase-number">1</div>
+                <h3>التهيئة والبنية</h3>
+                <p>إعداد بيئة Next.js. تكوين تخطيط Tailwind وقاعدة بيانات SQLite الأولية `dev.db`.</p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">2</div>
+                <h3>المصادقة والأمان</h3>
+                <p>تنفيذ مكتبة المصادقة المخصصة.
+                    <br><strong>الميزات الرئيسية:</strong> تشفير كلمات المرور باستخدام bcrypt، إدارة الجلسات عبر JWT في
+                    ملفات تعريف الارتباط HttpOnly (لمنع هجمات XSS)، واجهة تسجيل الدخول.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">3</div>
+                <h3>تخطيط لوحة المعلومات الأساسية</h3>
+                <p>تصميم التخطيط "المميز" مع الشريط الجانبي والرأس. إنشاء الهيكل المتجاوب الذي يتكيف مع أحجام الشاشات
+                    المختلفة.</p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">4</div>
+                <h3>منطق إدارة المهام</h3>
+                <p>بناء قلب النظام.
+                    <br><strong>المنطق:</strong> عمليات CRUD (إنشاء، قراءة، تحديث، حذف) للمهام.
+                    <br><strong>التدفق:</strong> إنشاء آلة الحالة: <code>قيد الانتظار</code> ← <code>قيد العمل</code> ←
+                    <code>المراجعة</code> ← <code>مكتمل</code>.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">5</div>
+                <h3>التحكم في الوصول القائم على الأدوار (RBAC)</h3>
+                <p>تنفيذ البرمجيات الوسيطة لتقييد الوصول.
+                    <br><strong>النتيجة:</strong> يرى الأعضاء بياناتهم فقط؛ يرى المديرون قسمهم؛ يرى المشرفون العامون كل
+                    شيء.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">6</div>
+                <h3>إدارة المستخدمين</h3>
+                <p>أدوات المسؤول لإدارة القوى العاملة.
+                    <br><strong>الميزات:</strong> إضافة مستخدم، تحرير بيانات الاعتماد، حذف مستخدم (مع منطق الحذف الآمن
+                    للحفاظ على سجل المهام).
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">7</div>
+                <h3>الإجازات والموارد البشرية</h3>
+                <p>دمج ميزات الموارد البشرية.
+                    <br><strong>الميزات:</strong> طلب إجازة/إذن، لوحة موافقة المدير، تتبع رصيد الإجازات.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">8</div>
+                <h3>مسارات العمل المتقدمة (المونتاج)</h3>
+                <p>تطوير سير عمل متخصص لفريق الفيديو.
+                    <br><strong>الميزات:</strong> قائمة "فيديوهات منتهية"، موافقة متعددة المراحل (تسجيل رئيس الفريق ←
+                    مراجعة المدير ← المنتج النهائي).
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">9</div>
+                <h3>التحليلات والتقارير</h3>
+                <p>تنفيذ تصور البيانات.
+                    <br><strong>الميزات:</strong> دمج Recharts، منطق الهدف اليومي، تصدير جداول PDF، حسابات الزخم
+                    الأسبوعي.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">10</div>
+                <h3>الإشعارات والبحث</h3>
+                <p>ميزات الاتصال.
+                    <br><strong>الميزات:</strong> جرس إشعارات في الوقت الفعلي مع تخزين مدعوم بـ SQL. البحث الشامل
+                    (Ctrl+Shift) لفهرسة المستخدمين والمهام.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">11</div>
+                <h3>التعريب (التوطين)</h3>
+                <p>دعم كامل للغة العربية.
+                    <br><strong>الميزات:</strong> <code>LanguageContext</code>، تعديلات تخطيط RTL، ترجمة كاملة لكل نص
+                    ثابت في التطبيق.
+                </p>
+            </div>
+
+            <div class="phase completed">
+                <div class="phase-number">12</div>
+                <h3>التلعيب (Gamification) والتحسينات النهائية</h3>
+                <p>تحسينات تجربة المستخدم النهائية.
+                    <br><strong>الميزات:</strong> قصاصات "الاحتفال" للمتميزين، زر تفضيل "تخطي الاحتفال"، مؤثرات صوتية،
+                    رسوم متحركة سلسة.
+                </p>
+            </div>
+        </section>
+
+        <section id="timetracking" class="card">
+            <h2>4. منطق تتبع الوقت الدقيق (تفصيلي)</h2>
+            <p>أحد المتطلبات الأساسية للنظام هو تتبع مدة العمل بدقة. إليك كيفية عمل ذلك بالتحديد:</p>
+
+            <div class="detail-box">
+                <h3>الخطوة 1: مشغل "البدء"</h3>
+                <p>عندما ينقر المستخدم على <strong>"بدء"</strong> في مهمة معلقة:</p>
+                <ul>
+                    <li>يلتقط النظام وقت الخادم الحالي.</li>
+                    <li>يتم حفظ هذا الطابع الزمني في حقل <code>startTime</code> في قاعدة البيانات.</li>
+                    <li>تتحدث واجهة المستخدم فوراً لتظهر "قيد التنفيذ".</li>
+                    <li><strong>ملاحظة:</strong> هذا يعني قفل وقت البدء. لا يمكن تزويره بتغييرات الساعة من جانب العميل.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="detail-box">
+                <h3>الخطوة 2: مشغل "الإنهاء"</h3>
+                <p>عندما ينقر المستخدم على <strong>"إنهاء"</strong>:</p>
+                <ul>
+                    <li>يجب على المستخدم <strong>إلزامياً</strong> تقديم رابط (مثل رابط Google Drive).</li>
+                    <li>يلتقط النظام وقت الخادم الحالي كـ <code>endTime</code>.</li>
+                    <li>تنتقل الحالة إلى <code>مراجعة</code>.</li>
+                </ul>
+            </div>
+
+            <div class="detail-box">
+                <h3>الخطوة 3: حساب المدة</h3>
+                <p>يقوم النظام تلقائياً بحساب إجمالي مدة العمل:</p>
+                <code>Duration = (endTime - startTime)</code>
+                <p>تُخزن هذه القيمة بالدقائق. يتم استخدامها في صفحة <strong>التحليلات</strong> لإظهار مقاييس الإنتاجية
+                    (مثل "متوسط الوقت لكل فيديو").</p>
+            </div>
+        </section>
+
+        <section id="features" class="card">
+            <h2>5. دليل الميزات التفصيلي</h2>
+
+            <h3>5.1 سير عمل إدارة المهام</h3>
+            <p>هذه هي الوظيفة الأساسية للتطبيق للعمليات اليومية.</p>
+            <h4>سيناريو: مدير يعين فيديو لعضو</h4>
+            <ol>
+                <li><strong>التعيين:</strong> ينقر المدير على "+ مهمة جديدة"، يختار "كتابة محتوى"، يحدد تاريخ الاستحقاق،
+                    يختار المستخدم.</li>
+                <li><strong>الإشعار:</strong> يرى المستخدم شارة حمراء على أيقونة الجرس "تم تعيين مهمة جديدة".</li>
+                <li><strong>التنفيذ:</strong>
+                    <ul>
+                        <li>يسجل المستخدم الدخول، يرى المهمة في "مهامي".</li>
+                        <li>ينقر المستخدم على <strong>بدء</strong>. (يبدأ تتبع الوقت).</li>
+                        <li>يعمل المستخدم خارج التطبيق (Word/Premiere).</li>
+                        <li>ينقر المستخدم على <strong>إنهاء</strong>، يلصق الرابط. (ينتهي تتبع الوقت).</li>
+                    </ul>
+                </li>
+                <li><strong>المراجعة:</strong>
+                    <ul>
+                        <li>يرى المدير المهمة في قائمة "بانتظار المراجعة".</li>
+                        <li>ينقر المدير على الرابط. يتفقد العمل.</li>
+                        <li><strong>الخيار أ (موافقة):</strong> تصبح المهمة "مكتملة". يحصل المستخدم على رصيد تجاه الهدف
+                            اليومي.</li>
+                        <li><strong>الخيار ب (إرجاع):</strong> يكتب المدير تعليقاً "أصلح المقدمة". تصبح حالة المهمة
+                            <code>طلب تعديلات</code>. يتم إشعار العضو.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>5.2 مسار "فيديوهات منتهية"</h3>
+            <p>عرض خاص حصرياً لقسم المونتاج للتعامل مع ملفات الفيديو الكبيرة.</p>
+            <ul>
+                <li><strong>الإدخال:</strong> عندما يتم وضع علامة "إنهاء" على مهمة مونتاج عامة، تدخل في قائمة
+                    <strong>فيديوهات منتهية</strong>.</li>
+                <li><strong>المراجعة:</strong> يمكن للمدير عرض تفاصيل الفيديو.</li>
+                <li><strong>إجراء "إرجاع":</strong> يرسلها مرة أخرى إلى المحرر.</li>
+                <li><strong>إجراء "موافقة نهائية":</strong> ينقلها إلى معرض <strong>المنتجات المعتمدة</strong>. هذا يمثل
+                    مكتبة المنتجات "الجاهزة للنشر".</li>
+            </ul>
+
+            <h3>5.3 الإجازات والأذونات</h3>
+            <p>يمنع دمج الموارد البشرية "الظلال" (تغيب الموظفين الذي يؤثر على الأهداف).</p>
+            <ul>
+                <li><strong>الأذونات:</strong> إجازات قصيرة (مثل "موعد طبيب"). بحد أقصى 4 ساعات.</li>
+                <li><strong>الإجازات:</strong> غياب يوم كامل.</li>
+                <li><strong>المنطق:</strong> موافقة المدير مطلوبة. بمجرد الموافقة، يتم تسجيل الإجازة في قاعدة البيانات
+                    لمرجع الرواتب.</li>
+            </ul>
+
+            <h3>5.4 التحليلات والتلعيب</h3>
+            <p>لتشجيع الأداء العالي:</p>
+            <ul>
+                <li><strong>الهدف اليومي:</strong> الافتراضي هو 5. يمكن تخصيصه لكل مستخدم.</li>
+                <li><strong>شريط التقدم:</strong> يمتلئ مع الموافقة على المهام.</li>
+                <li><strong>التفوق:</strong> إذا قام المستخدم بـ الهدف + 1، يتم تشغيل <strong>احتفال عالمي</strong>
+                    (قصاصات + صوت) لجميع المستخدمين المتصلين.</li>
+                <li><strong>الزخم الأسبوعي:</strong> رسم بياني يوضح أعداد الإكمال لآخر 7 أيام.</li>
+            </ul>
+        </section>
+
+        <section id="roles" class="card">
+            <h2>6. مصفوفة أدوار المستخدمين</h2>
+            <p>جدول أذونات صارم يحدد من يمكنه فعل ماذا.</p>
+            <table>
+                <tr>
+                    <th>القدرة</th>
+                    <th>عضو (Member)</th>
+                    <th>قائد فريق (Team Leader)</th>
+                    <th>مدير (Manager)</th>
+                    <th>مشرف عام (Admin)</th>
+                </tr>
+                <tr>
+                    <td>عرض المهام الخاصة</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>عرض مهام القسم</td>
+                    <td>❌</td>
+                    <td>✅ (القسم الخاص)</td>
+                    <td>✅ (كل الأقسام)</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>إنشاء/تعيين مهام</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>موافقة/إرجاع مهام</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>إدارة الإجازات</td>
+                    <td>❌ (طلب فقط)</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td>إدارة المستخدمين (إضافة/حذف)</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>عرض فقط</td>
+                    <td>✅</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="data" class="card">
+            <h2>7. قاموس البيانات (مخطط قاعدة البيانات)</h2>
+            <p>تفصيل تقني لحقول البيانات الفعلية المخزنة في `dev.db`.</p>
+
+            <h3>جدول المستخدم (User)</h3>
+            <ul>
+                <li><code>id</code> (UUID): معرف فريد.</li>
+                <li><code>username/password</code>: بيانات الاعتماد.</li>
+                <li><code>role</code>: Enum (MEMBER, TEAM_LEADER, MANAGER, SUPER_ADMIN).</li>
+                <li><code>dailyTarget</code>: عدد صحيح (الافتراضي 5).</li>
+                <li><code>showCelebrations</code>: منطقي (تفضيل).</li>
+            </ul>
+
+            <h3>جدول المهام (Task)</h3>
+            <ul>
+                <li><code>status</code>: Enum (PENDING, IN_PROGRESS, REVIEW, EDITS_REQUESTED, COMPLETED).</li>
+                <li><code>startTime</code>: DateTime (اللحظة الدقيقة التي تم فيها النقر على "بدء").</li>
+                <li><code>endTime</code>: DateTime (اللحظة الدقيقة التي تم فيها النقر على "إنهاء").</li>
+                <li><code>submissionLink</code>: نص (مطلوب للإنهاء).</li>
+                <li><code>assigneeId</code>: علاقة بالمستخدم.</li>
+            </ul>
+
+            <h3>جدول الإجازات (Leave)</h3>
+            <ul>
+                <li><code>type</code>: Enum (VACATION_ANNUAL, VACATION_CASUAL, PERMISSION).</li>
+                <li><code>hours</code>: Float (يستخدم إذا كان النوع إذناً).</li>
+                <li><code>status</code>: Enum (PENDING, APPROVED, REJECTED).</li>
+            </ul>
+        </section>
+
+        <section id="installation" class="card">
+            <h2>8. دليل التثبيت والصيانة</h2>
+            <div class="alert">
+                <strong>ملاحظة:</strong> هذا القسم ضروري للدعم الفني.
+            </div>
+
+            <h3>التشغيل محلياً</h3>
+            <pre><code>
+# 1. تثبيت التبعيات
+npm install
+
+# 2. إعداد قاعدة البيانات (توليد العميل وإنشاء الجداول)
+npx prisma generate
+npx prisma db push
+
+# 3. بدء الخادم
+npm run dev
+# الوصول عبر: http://localhost:3000
+        </code></pre>
+
+            <h3>مهام الصيانة</h3>
+            <ul>
+                <li><strong>النسخ الاحتياطي:</strong> انسخ ملف <code>dev.db</code> في المجلد الجذري إلى موقع آمن
+                    أسبوعياً.</li>
+                <li><strong>تحديثات المخطط:</strong> إذا قمت بتحرير <code>prisma/schema.prisma</code>، فقم بتشغيل
+                    <code>npx prisma db push</code> لتطبيق التغييرات.</li>
+                <li><strong>إعادة تعيين كلمات المرور:</strong> سجل الدخول كمشرف عام ← اذهب إلى إدارة المستخدمين ← انقر
+                    فوق تحرير المستخدم ← تعيين كلمة مرور جديدة.</li>
+            </ul>
+        </section>
+
+        <footer style="text-align: center; color: #64748b; margin-top: 50px; padding-bottom: 20px;">
+            <p>&copy; 2025 فريق أوقاف للذكاء الاصطناعي. تم البناء بواسطة نظام إيكاروس.</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
